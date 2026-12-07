@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Question For You 💖</title>
+<style>
+:root{--bg1:#ffd1e3;--bg2:#ff9ec4;--ink:#7a1040;--card:rgba(255,255,255,.75);--btn:#e8366f;--btn2:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#4a1030;--bg2:#2a0a1e;--ink:#ffd6e6;--card:rgba(0,0,0,.35);--btn:#ff4d88;--btn2:#2a0a1e}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow-x:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hearts span{position:absolute;bottom:-40px;animation:rise linear infinite;opacity:.6}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.card{position:relative;z-index:1;background:var(--card);border-radius:28px;padding:32px 24px;width:min(92vw,460px);backdrop-filter:blur(6px);box-shadow:0 10px 40px rgba(180,30,90,.25)}
+h1{font-size:1.7rem;margin:.2em 0 .5em}
+.big{font-size:4rem;margin:0}
+.row{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px;min-height:90px}
+button{font:inherit;border:0;border-radius:999px;cursor:pointer;background:var(--btn);color:#fff;padding:12px 28px;font-weight:bold;transition:transform .15s}
+button:active{transform:scale(.95)}
+#yes{font-size:1.2rem;transition:all .25s}
+#no{background:var(--btn2);color:var(--ink);border:2px solid var(--btn)}
+#msg{min-height:3em;margin-top:14px;font-style:italic}
+.hidden{display:none}
+.bunnies{font-size:3.2rem;display:flex;justify-content:center;align-items:center;gap:6px}
+.bunnies .l{display:inline-block;animation:lean1 1.2s ease-in-out infinite}
+.bunnies .r{display:inline-block;animation:lean2 1.2s ease-in-out infinite}
+.bunnies .k{animation:pop 1.2s ease-in-out infinite}
+@keyframes lean1{50%{transform:translateX(14px) rotate(8deg)}}
+@keyframes lean2{50%{transform:translateX(-14px) rotate(-8deg)}}
+@keyframes pop{50%{transform:scale(1.6)}}
+input[type=date]{font:inherit;padding:12px 16px;border-radius:14px;border:2px solid var(--btn);color:var(--ink);background:var(--card);margin-top:12px}
+.bounce{animation:bounce .8s ease infinite}
+@keyframes bounce{50%{transform:scale(1.12)}}
+.confetti{position:fixed;top:-20px;z-index:5;font-size:1.6rem;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<main class="card">
+  <section id="s1">
+    <p class="big">💌</p>
+    <h1>Will you go on a date with me?</h1>
+    <div class="row"><button id="yes">Yes 💖</button><button id="no">No</button></div>
+    <p id="msg"></p>
+  </section>
+
+  <section id="s2" class="hidden">
+    <h1 class="bounce">Yaaay! That’s my girl! 🥰</h1>
+    <svg viewBox="0 0 300 200" style="width:100%;max-width:320px;display:block;margin:8px auto" role="img" aria-label="Two teddy bears kissing">
+<style>
+@keyframes kiss{0%,25%,75%,100%{transform:translateX(0) rotate(0deg)}45%,60%{transform:translateX(14px) rotate(7deg)}}
+@keyframes hp{0%,44%{opacity:0;transform:translateY(8px) scale(.5)}55%{opacity:1}100%{opacity:0;transform:translateY(-55px) scale(1.15)}}
+.t{transform-box:fill-box;transform-origin:50% 100%;animation:kiss 2.4s ease-in-out infinite}
+.hp{opacity:0;transform-box:fill-box;transform-origin:center;animation:hp 2.4s ease-out infinite}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}
+</style>
+<defs>
+<g id="ted">
+<circle cx="92" cy="172" r="11" fill="var(--c)"/><circle cx="128" cy="172" r="11" fill="var(--c)"/>
+<ellipse cx="110" cy="140" rx="30" ry="34" fill="var(--c)"/>
+<ellipse cx="110" cy="146" rx="18" ry="22" fill="#f1d3b0"/>
+<ellipse cx="80" cy="132" rx="9" ry="18" fill="var(--c)" transform="rotate(15 80 132)"/>
+<ellipse cx="140" cy="128" rx="9" ry="18" fill="var(--c)" transform="rotate(-35 140 128)"/>
+<circle cx="90" cy="56" r="11" fill="var(--c)"/><circle cx="90" cy="56" r="6" fill="#f4b6c2"/>
+<circle cx="130" cy="56" r="11" fill="var(--c)"/><circle cx="130" cy="56" r="6" fill="#f4b6c2"/>
+<circle cx="110" cy="80" r="28" fill="var(--c)"/>
+<ellipse cx="122" cy="90" rx="14" ry="11" fill="#f1d3b0"/>
+<ellipse cx="132" cy="87" rx="5" ry="4" fill="#4a2a1a"/>
+<path d="M98 76 Q104 69 110 76" stroke="#4a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M114 76 Q120 69 126 76" stroke="#4a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="100" cy="90" r="5" fill="#ff7aa8" opacity=".55"/>
+</g>
+<path id="hrt" d="M0 0 C-7 -10 -20 -2 0 16 C20 -2 7 -10 0 0Z"/>
+</defs>
+<use href="#ted" class="t" style="--c:#b9794a"/>
+<g transform="translate(300 0) scale(-1 1)"><use href="#ted" class="t" style="--c:#d9967a"/></g>
+<g transform="translate(150 62)"><use href="#hrt" class="hp" fill="#ff4d88"/></g>
+<g transform="translate(128 70) scale(.7)"><use href="#hrt" class="hp d1" fill="#ff7aa8"/></g>
+<g transform="translate(172 70) scale(.7)"><use href="#hrt" class="hp d2" fill="#ff7aa8"/></g>
+</svg>
+    <p>Two teddies, one very happy me.</p>
+    <button id="next">Pick our date 📅</button>
+  </section>
+
+  <section id="s3" class="hidden">
+    <p class="big">📅</p>
+    <h1>When are you free, my lady?</h1>
+    <input type="date" id="date"><br><br>
+    <button id="lock">Lock it in 💘</button>
+  </section>
+
+  <section id="s4" class="hidden">
+    <p class="big bounce">💕</p>
+    <h1>I’m so glad you agreed, my lady.</h1>
+    <p>You just made me the luckiest person alive. <span id="pick"></span> can’t come soon enough. Get ready to be swept off your feet. 🌹</p>
+    <button id="tell">Tell him the date 💬</button>
+    <p id="status" style="font-size:.9rem"></p>
+  </section>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+// Hearts
+for(var i=0;i<22;i++){var h=document.createElement("span");h.textContent=["💗","💖","💕","🌸"][i%4];h.style.left=Math.random()*100+"%";h.style.fontSize=(14+Math.random()*22)+"px";h.style.animationDuration=(7+Math.random()*8)+"s";h.style.animationDelay=(-Math.random()*10)+"s";$("hearts").appendChild(h)}
+
+var lines=["Are you sure? 🥺","Think again, my love…","My heart is breaking a little 💔","The teddies are crying 🧸😢","Pretty please with a cherry on top? 🍒","You can’t resist this face 😘","Okay, the Yes button looks really good now, right?","Resistance is futile, darling 💘"];
+var n=0,scale=1;
+$("no").onclick=function(){
+  $("msg").textContent=lines[n%lines.length];n++;
+  scale=Math.min(scale+.35,4);
+  $("yes").style.transform="scale("+scale+")";
+  $("yes").style.margin=(scale*8)+"px "+(scale*14)+"px";
+  $("no").style.transform="scale("+Math.max(1-n*.06,.6)+")";
+};
+function show(id){["s1","s2","s3","s4"].forEach(function(s){$(s).classList.add("hidden")});$(id).classList.remove("hidden")}
+function confetti(){for(var i=0;i<40;i++){var c=document.createElement("div");c.className="confetti";c.textContent=["💖","✨","💋","🌹"][i%4];c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(c);setTimeout(function(el){el.remove()},3500,c)}}
+$("yes").onclick=function(){show("s2");confetti()};
+$("next").onclick=function(){show("s3");var d=new Date(),m=d.getMonth()+1,day=d.getDate();$("date").min=d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day};
+var chosen="";
+$("lock").onclick=function(){
+  if(!$("date").value){alert&&0;$("date").style.borderColor="red";return}
+  var p=$("date").value.split("-");
+  chosen=new Date(p[0],p[1]-1,p[2]).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  $("pick").textContent=chosen;
+  show("s4");confetti();
+};
+$("tell").onclick=function(){
+  var text="I said YES! 💖 Let’s go on our date on "+chosen+" 🥰";
+  if(navigator.share){navigator.share({text:text}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){$("status").textContent="Copied! Paste it in your chat with him 💌"}).catch(function(){$("status").textContent=text})}
+  else{$("status").textContent=text}
+};
+</script>
+</body>
+</html>
